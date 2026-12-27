@@ -52,8 +52,8 @@
 ### 3. ⏰ Smart Scheduling & Missed-Task Recovery Engine
 - **Self-Contained Scheduling**: Completely eliminates reliance on unstable Windows Task Scheduler configurations.
 - **Multi-Day Monthly Execution**: Select specific days of the month (e.g., 1st, 15th, 25th) for automated runs.
-- **Weekend Adjustment**: Automatically shifts runs before or after weekends to match real working days.
-- **Taiwan Public Holiday Handling**: Automatically checks holiday calendars to bypass non-working dates.
+- **Weekend Adjustment**: Automatically advances scheduled runs to the previous working day when falling on a weekend.
+- **Taiwan Public Holiday Handling**: Automatically checks holiday calendars and advances runs to the previous working day on public holidays.
 - **Startup Catch-Up Mechanism**: If the computer was off during a scheduled run, the application automatically detects the omission upon boot and performs an immediate make-up sync.
 
 ### 4. System Tray Daemon with 3-Color Status LED
@@ -77,14 +77,14 @@ Visit [GitHub Releases](https://github.com/robert820/printer-supply-tracker/rele
 
 | File | Size | VirusTotal |
 | --- | --- | --- |
-| `PrinterSupplyTracker.exe` | `12.56 MB` | [VirusTotal](https://www.virustotal.com/gui/file/d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd) |
+| `PrinterSupplyTracker-v1.0.0.exe` | `12.56 MB` | [VirusTotal](https://www.virustotal.com/gui/file/d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd) |
 
 <details><summary><strong>SHA-256 Hash and Verification Command</strong></summary>
 
 `d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd`
 
 ```powershell
-certutil -hashfile PrinterSupplyTracker.exe SHA256
+certutil -hashfile PrinterSupplyTracker-v1.0.0.exe SHA256
 ```
 
 </details>
@@ -99,8 +99,8 @@ certutil -hashfile PrinterSupplyTracker.exe SHA256
 
 ## System Requirements
 
-- **Operating System**: Windows 11 / 10 / 7 SP1
-- **Architecture**: Universal support for both 64-bit (x64) and 32-bit (x86)
+- **Operating System**: Windows 11 / 10 (64-bit verified); **Windows 7 / 8 / 8.1 are NOT supported** (depends on Windows 10/11 system DLLs: `combase.dll`, `dwrite.dll`, `api-ms-win-core-*`)
+- **Executable Architecture**: PE `0x014C` (x86 32-bit binary), runs on 64-bit Windows 10 / 11 via WOW64
 - **Network**: Local area network (LAN) access to target printer IPs, and outbound HTTPS access to Google APIs
 - **Dependencies**: Native pure Rust binary; zero external runtimes (.NET, VC++ Redistributable, Python) needed
 

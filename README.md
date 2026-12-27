@@ -52,8 +52,8 @@
 ### 3. ⏰ 智慧排程與自動補登防漏機制 (告別工作排程器)
 - **內建計時排程引擎**：放棄易受系統環境干擾的 Windows Task Scheduler，改由程式內部常駐計時，精準觸發。
 - **支援每月多日排程**：可自由勾選每月固定多天自動執行（如每月 1 號、15 號、25 號）。
-- **週末自動提前／順延**：遇週六、週日自動改於鄰近工作日執行。
-- **國定假日自動辨識**：自動比對台灣政府行政機關辦公日曆，遇連假順延至工作日。
+- **週末自動提前**：遇週六、週日自動提前至前一個工作日執行。
+- **國定假日自動辨識**：自動比對台灣政府行政機關辦公日曆，遇國定假日提前至前一個工作日執行。
 - **開機自動補查（補登機制）**：若排程時間電腦未開機，只要重新開機進入系統，程式自動偵測並補做錯過的排程，報表絕不漏登。
 
 ### 4. 系統匣 (System Tray) 常駐與三色狀態指示燈
@@ -77,14 +77,14 @@
 
 | 檔案 | 大小 | VirusTotal |
 | --- | --- | --- |
-| `PrinterSupplyTracker.exe` | `12.56 MB` | [VirusTotal](https://www.virustotal.com/gui/file/d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd) |
+| `PrinterSupplyTracker-v1.0.0.exe` | `12.56 MB` | [VirusTotal](https://www.virustotal.com/gui/file/d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd) |
 
 <details><summary><strong>SHA-256 雜湊值與驗證指令</strong></summary>
 
 `d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd`
 
 ```powershell
-certutil -hashfile PrinterSupplyTracker.exe SHA256
+certutil -hashfile PrinterSupplyTracker-v1.0.0.exe SHA256
 ```
 
 </details>
@@ -113,8 +113,8 @@ certutil -hashfile PrinterSupplyTracker.exe SHA256
 
 ## 系統相容性與需求
 
-- **作業系統**：Windows 11 / 10 / 7 SP1
-- **硬體架構**：64 位元 (x64) 與 32 位元 (x86) 通用相容
+- **作業系統**：Windows 11 / 10（64 位元已實測可啟動）；**不支援 Windows 7 / 8 / 8.1**（依賴 Windows 10/11 系統 DLL：`combase.dll`、`dwrite.dll`、`api-ms-win-core-*`）
+- **執行檔架構**：PE `0x014C`（x86 32 位元執行檔），可於 64 位元 Windows 10 / 11 透過 WOW64 正常執行
 - **網路環境**：本機需與印表機處於同一區域網路 (LAN) 或具備路由通訊能力，並具備對外網際網路連線以同步 Google 試算表
 - **相依套件**：原生 Rust 編譯，**純淨綠色單檔**，無須額外安裝 .NET Framework、VC++ 執行庫或 Python
 

@@ -52,8 +52,8 @@
 ### 3. ⏰ 智能排程与开机补登机制 (告别任务计划程序)
 - **内置轻量排程引擎**：放弃易受系统休眠干扰的 Windows Task Scheduler，改由程序内部常驻计时，精准唤醒。
 - **支持每月多日排程**：可灵活勾选每月固定多个日期执行（如每月 1 号、15 号、25 号）。
-- **周末自动提前／顺延**：遇周六、周日自动调整至相近的工作日执行。
-- **节假日智能识别**：自动比对行政假期日历，遇长假顺延至开工首日。
+- **周末自动提前**：遇周六、周日自动提前至前一个工作日执行。
+- **节假日智能识别**：自动比对台湾行政假期日历，遇法定节假日提前至前一个工作日执行。
 - **开机自动补查机制**：若排程预定时刻电脑处于关机状态，开机启动后程序会自动检测错过的任务并立即补跑，防止报表开天窗。
 
 ### 4. 系统托盘 (System Tray) 常驻与三色状态指示灯
@@ -77,14 +77,14 @@
 
 | 文件 | 大小 | VirusTotal |
 | --- | --- | --- |
-| `PrinterSupplyTracker.exe` | `12.56 MB` | [VirusTotal](https://www.virustotal.com/gui/file/d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd) |
+| `PrinterSupplyTracker-v1.0.0.exe` | `12.56 MB` | [VirusTotal](https://www.virustotal.com/gui/file/d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd) |
 
 <details><summary><strong>SHA-256 哈希值与验证指令</strong></summary>
 
 `d419ed9d998cdbb12fdad70a467e36e7e2a5f1c09a81d010f88e2d98b5082ffd`
 
 ```powershell
-certutil -hashfile PrinterSupplyTracker.exe SHA256
+certutil -hashfile PrinterSupplyTracker-v1.0.0.exe SHA256
 ```
 
 </details>
@@ -94,13 +94,13 @@ certutil -hashfile PrinterSupplyTracker.exe SHA256
 1. **设置目标打印机列表**：进入“目标设备与 SNMP”页面，逐行输入要监控的打印机 IP 地址，并设置 SNMP Community 团体字串（通常默认为 `public`）。
 2. **配置 Google 表格同步**：进入“一般设定”页面，粘贴 Google Apps Script Web App 部署地址（以 `https://.../exec` 结尾）并填写目标工作表名称。
 3. **连接测试**：点击“测试 SNMP 连接”按钮，验证所有打印设备网络连通与响应正常。
-4. **设置执行周期**：进入“执行时间参数”页面，选择每月执行日期与时刻，勾选**周末提前**、**节假日顺延**与**开机补查**。
+4. **设置执行周期**：进入“执行时间参数”页面，选择每月执行日期与时刻，勾选**周末提前**、**节假日提前**与**开机补查**。
 5. **开启开机自启**：在“系统设置”页面开启“开机自动启动”，即可在电脑开机后自动常驻后台无感运行。
 
 ## 系统兼容性与需求
 
-- **操作系统**：Windows 11 / 10 / 7 SP1
-- **硬件架构**：通用兼容 64 位 (x64) 与 32 位 (x86) 架构
+- **操作系统**：Windows 11 / 10（64 位已实测可启动）；**不支持 Windows 7 / 8 / 8.1**（依赖 Windows 10/11 系统 DLL：`combase.dll`、`dwrite.dll`、`api-ms-win-core-*`）
+- **可执行文件架构**：PE `0x014C`（x86 32 位可执行文件），可在 64 位 Windows 10 / 11 通过 WOW64 正常运行
 - **网络环境**：本机需与打印机处于同一局域网 (LAN) 并具备外网访问权限以上传 Google 表格
 - **依赖环境**：原生 Rust 编译单文件，无须安装 .NET Framework、VC++ 运行库或 Python
 
@@ -113,7 +113,7 @@ certutil -hashfile PrinterSupplyTracker.exe SHA256
 
 **“打印机耗材追踪器 (Printer Supply Tracker)”** 是一款专为 Windows 平台打造的原生免安装绿色常驻工具。本工具通过标准 SNMP 网络协议定期自动轮询所有网络打印设备，准确读取打印总张数与各色碳粉剩余百分比，并通过 Web API 自动同步写入指定的 **Google 表格 (Google Sheets)**。
 
-内置自研的**智能排程与补登引擎**，能够自动顺延避开周末与公众假日。若开机时检测到错过指定排程时间，程序将立即主动触发“开机补查”，确保报表统计万无一失！
+内置自研的**智能排程与补登引擎**，能够自动提前至前一个工作日避开周末与公众假日。若开机时检测到错过指定排程时间，程序将立即主动触发“开机补查”，确保报表统计万无一失！
 
 ## 常见问题 (FAQ)
 
